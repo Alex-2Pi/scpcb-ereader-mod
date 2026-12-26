@@ -31,6 +31,24 @@ Plik `items.ini` opisuje tylko wygląd i podstawowe parametry przedmiotu. Cała 
 
 Żeby przedmiot **działał**, a nie tylko się wyświetlał, trzeba przenieść odpowiednie fragmenty kodu z `Items_Core.bb`, `Main_Core.bb`, `Save_Core.bb`, `Event_Scripts_Core.bb` i `Loading_Core.bb` (stałe `it_e_reader`, `it_e_reader20`, `it_e_readerulti` oraz pola `EReaderPage`, `EReaderPageAmount`) do kodu gry, w której mod ma działać. W samym formacie `items.ini` nie da się tego zapisać.
 
+
+## Skryptowanie (`main.as`)
+
+Wersja Steam 1.3.12.x nie ma własnych skryptów w modach, ale SCP: CB Community Preservation Project udostępnia **API skryptowe w AngelScript** (early access): [dokumentacja hooków](https://github.com/SCP-CB-CPP/Documentation/blob/main/Articles/Hooks.md).
+
+Plik `main.as` w tym folderze to szkic mechaniki E-Readera napisany pod to API:
+
+| Funkcja | Rola |
+| --- | --- |
+| `Hook_UpdateItem` | stan czytnika dla każdego przedmiotu |
+| `Hook_SelectItem` | otwarcie czytnika po wybraniu z ekwipunku |
+| `Hook_CombineItems` | skanowanie `Paper` (E-Reader + papier) |
+| `Hook_Use914` | SCP-914: Fine → E-Reader 20, Very Fine → E-Reader Ultimate |
+| `Hook_Update` | sterowanie: **kółko myszy** = przewijanie, **PPM** = strona główna, klawisze 1/2/3 jako alternatywa |
+| `Hook_DrawHUD` | wyświetlanie tytułu, numeru strony i treści |
+
+Skrypt nie był kompilowany (brak dostępu do builda z API); wymaga włączenia early access API po stronie gry oraz ewentualnych korekt nazw pól.
+
 ## Licencja
 
 Model, tekstury i ikona pochodzą z repozytorium [Team-X3D/scpcb-uer](https://github.com/Team-X3D/scpcb-uer) (tag `v2.2_Beta`) i są objęte licencją **CC BY-SA 3.0**. Źródło dopisane w `Credits.txt`.
