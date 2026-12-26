@@ -1,0 +1,7 @@
+*Example Mod
+
+	Salvage
+
+*E-Reader assets (model, textures, icon)
+	Team-X3D / SCP: CB - Ultimate Edition Reborn (CC BY-SA 3.0)
+	https://github.com/Team-X3D/scpcb-uer
